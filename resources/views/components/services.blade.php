@@ -1,12 +1,12 @@
 @php
     // [icon, title, text, card colour]
     $services = [
-        ['fa-solid fa-pen-ruler', 'Custom Websites', 'Every site comes with a built-in CMS, so you can write blog posts, read messages and update your gallery without a developer.', '#FFE45C'],
-        ['fa-solid fa-shield-halved', 'Security', "Login sessions check that it's really you, and passwords and sensitive data are encrypted.", '#FF9EC7'],
-        ['fa-solid fa-gauge-high', 'Speed', 'Custom code gives me full control over performance. I aim for 100 across Google Lighthouse.', '#8EE3C8'],
-        ['fa-solid fa-mobile-screen', 'Mobile-Friendly', 'Your site works on phones, tablets and desktops.', '#C7B8FF'],
-        ['fa-solid fa-briefcase', 'Business Support', "I'm a freelancer too, so I can help with domains, hosting, business email and office software.", '#FFE45C'],
-        ['fa-solid fa-wand-magic-sparkles', 'Custom Requests', "Need something the CMS doesn't do yet? Ask, and we'll work out how to build it.", '#FF9EC7'],
+        ['fa-solid fa-table-columns', 'Internal Tools', 'Dashboards and admin panels that replace the shared spreadsheet, with the right people seeing the right data.', '#FFE45C'],
+        ['fa-solid fa-user-lock', 'Customer Portals', 'Let your customers log in to book, upload documents, check an order or pay an invoice without emailing you.', '#FF9EC7'],
+        ['fa-solid fa-diagram-project', 'Automations', 'Connect the tools you already use, so nobody copies data from one screen into another by hand.', '#8EE3C8'],
+        ['fa-solid fa-scissors', 'Subscription Replacements', "Paying per seat for software you barely use? Own a version that does exactly what you need, and nothing you don't.", '#C7B8FF'],
+        ['fa-solid fa-shield-halved', 'Security Built In', 'User roles, encrypted data and secure logins from the first line of code, with security scans on every release.', '#FFE45C'],
+        ['fa-solid fa-pen-ruler', 'Websites Too', 'Need a public face for the business as well? I build fast websites with a CMS you can run yourself.', '#FF9EC7'],
     ];
 @endphp
 
@@ -14,7 +14,7 @@
     <div class="max-w-6xl mx-auto">
         <div class="text-center mb-20">
             <span class="section-label">Services</span>
-            <h2 class="font-serif text-5xl md:text-6xl font-bold text-stone-900">What I can do for you</h2>
+            <h2 class="font-serif text-5xl md:text-6xl font-bold text-stone-900">What I build</h2>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-14 justify-items-center">

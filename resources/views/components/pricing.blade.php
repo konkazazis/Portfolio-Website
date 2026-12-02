@@ -15,9 +15,9 @@
             <p class="mt-5 text-lg text-stone-600 font-light max-w-2xl mx-auto">
                 These are starting prices. Your quote is a fixed price we agree on before I start.
             </p>
-            <a href="{{ route('website-finder') }}" x-data x-on:click.prevent="$dispatch('open-website-finder')"
+            <a href="{{ route('contact') }}"
                class="mt-6 inline-flex items-center gap-2 rounded-full border-2 border-[#1C1B22] bg-[#8EE3C8] px-5 py-2 text-sm font-semibold text-[#1C1B22] shadow-[3px_3px_0_#1C1B22] transition-transform hover:-translate-y-0.5">
-                <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i> Not sure yet? Design your homepage first
+                <i class="fa-solid fa-comments" aria-hidden="true"></i> Not sure what you need? Describe the problem
             </a>
         </div>
 
@@ -51,7 +51,7 @@
             <div class="mt-20 mb-10 text-center">
                 <h3 class="font-serif text-4xl md:text-5xl font-bold text-stone-900">Care Package</h3>
                 <p class="mt-3 text-lg text-stone-600 font-light">
-                    Ongoing care after launch, from {{ $carePlans->sortBy('price')->first()->formattedPrice() }}{{ $careDisclaimer ? '*' : '' }} per month.
+                    Monitoring, updates and backups after launch, from {{ $carePlans->sortBy('price')->first()->formattedPrice() }}{{ $careDisclaimer ? '*' : '' }} per month.
                 </p>
             </div>
 

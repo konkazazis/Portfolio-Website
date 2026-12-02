@@ -11,6 +11,7 @@
             ['Start a project', route('contact')],
             ['Free homepage', route('website-finder')],
             ['Services', route('home') . '#services'],
+            ['Maintenance', route('home') . '#maintenance'],
             ['Pricing', route('home') . '#pricing'],
         ],
         'Legal' => [
@@ -26,7 +27,7 @@
             <div class="col-span-2 md:col-span-1">
                 <a href="{{ route('home') }}" class="font-serif text-3xl font-bold text-white">{{ config('app.brand_name') ?? 'kostas' }}</a>
                 <p class="mt-4 max-w-[32ch] leading-relaxed">
-                    Custom websites and CMS for freelancers and small businesses. Based in Düsseldorf, working worldwide.
+                    Custom software for small businesses, built and maintained for the long run. Based in Düsseldorf, working worldwide.
                 </p>
                 <a href="mailto:kostas@kazazis.dev"
                    class="inline-flex items-center gap-2 mt-6 font-mono text-stone-200 border-b border-stone-700 pb-1 transition-all hover:text-white hover:border-white hover:gap-3">

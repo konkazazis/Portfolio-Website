@@ -1,8 +1,8 @@
 @extends('master')
 
-@section('title', 'Kazazis - Web Developer in Düsseldorf for Small Businesses')
-@section('meta_description', 'Fast, custom websites for freelancers and small businesses, designed and built in Düsseldorf by Kostas Kazazis. You own it and can update it yourself.')
-@section('og_title', 'Kazazis - Web Developer in Düsseldorf for Small Businesses')
+@section('title', 'Kazazis - Custom Software Developer in Düsseldorf')
+@section('meta_description', 'Custom web applications for small businesses, built and maintained by Kostas Kazazis in Düsseldorf. Replace spreadsheets and subscriptions with software you own.')
+@section('og_title', 'Kazazis - Custom Software Developer in Düsseldorf')
 
 @push('schema')
     <script type="application/ld+json">
@@ -32,7 +32,7 @@
                 'name' => 'Konstantinos Kazazis',
                 'url' => route('about'),
                 'image' => asset('images/profile-pic.webp'),
-                'jobTitle' => 'Full-Stack Web Developer',
+                'jobTitle' => 'Full-Stack Software Developer',
                 'email' => 'kostas@kazazis.dev',
                 'address' => $ldAddress,
                 'sameAs' => [
@@ -45,7 +45,7 @@
                 'name' => 'Kazazis',
                 'url' => route('home'),
                 'image' => asset('images/og-default.jpg'),
-                'description' => 'Custom websites and web applications for freelancers and small businesses.',
+                'description' => 'Custom web applications and long-term software maintenance for small businesses.',
                 'email' => 'kostas@kazazis.dev',
                 'address' => $ldAddress,
                 'founder' => [$ldId => route('home').'/#person'],
@@ -59,13 +59,13 @@
 
     <x-hero />
 
-    <x-why-website />
-
-    <x-free-homepage />
+    <x-why-custom />
 
     <x-services />
 
     <x-process />
+
+    <x-maintenance />
 
     <x-pricing :plans="$plans" :disclaimers="$pricingDisclaimers" />
 

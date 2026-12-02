@@ -1,21 +1,21 @@
 @extends('master')
 
 @section('title', 'About — kostas')
-@section('meta_description', 'Konstantinos Kazazis is a full-stack web developer in Düsseldorf building custom websites and CMS for freelancers and small businesses.')
+@section('meta_description', 'Konstantinos Kazazis is a full-stack developer in Düsseldorf who builds and maintains custom software for small businesses.')
 @section('og_title', 'About Kostas Kazazis')
 
 @php
     $facts = [
         'Based in' => 'Düsseldorf, Germany',
-        'Focus' => 'Custom websites & CMS',
-        'Works with' => 'Freelancers & small businesses',
+        'Focus' => 'Custom web apps & maintenance',
+        'Works with' => 'Small businesses & freelancers',
         'Favourite stack' => 'Laravel, Livewire, Tailwind',
     ];
 
     // [title, text, card colour]
     $values = [
-        ['Written from scratch', "I write every site for the business it's for, without page builders or plugins you'll never use.", '#FFE45C'],
-        ['Fast by default', 'Slow sites lose visitors, so I aim for top Lighthouse scores on every project.', '#8EE3C8'],
+        ['Built for one business', "Every app is written for the business it's for, around the way that business already works.", '#FFE45C'],
+        ['Tested and monitored', 'Automated tests guard every change, and production errors reach me before they reach your customers.', '#8EE3C8'],
         ['Plain language', "You'll always know what I'm working on and what it costs, explained without jargon.", '#FF9EC7'],
         ['In it for the long run', 'I stick around after launch for updates, questions and whatever you want to add next.', '#C7B8FF'],
     ];
@@ -34,7 +34,7 @@
         'mainEntity' => [
             $ldType => 'Person',
             'name' => 'Konstantinos Kazazis',
-            'jobTitle' => 'Full-Stack Web Developer',
+            'jobTitle' => 'Full-Stack Software Developer',
             'image' => 'https://images.kazazis.dev/profile-pic.png',
             'address' => [$ldType => 'PostalAddress', 'addressLocality' => 'Düsseldorf', 'addressCountry' => 'DE'],
             'sameAs' => [
@@ -56,7 +56,7 @@
                     Hi, I'm Kostas.
                 </h1>
                 <p class="mt-6 text-2xl text-stone-700 font-light leading-snug max-w-[34ch] reveal reveal-delay-1">
-                    I build websites for freelancers and small businesses who want something that feels like their own.
+                    I build software for small businesses that have outgrown spreadsheets and off-the-shelf tools, and I keep it running.
                 </p>
             </div>
 
@@ -86,21 +86,21 @@
 
             <div class="space-y-6 text-lg text-stone-700 font-light leading-relaxed reveal">
                 <p>
-                    I'm a full-stack web developer in Düsseldorf. I got into code because I loved seeing an idea turn
+                    I'm a full-stack developer in Düsseldorf. I got into code because I loved seeing an idea turn
                     into something you can click on, and I still do.
                 </p>
                 <p>
-                    A lot of small businesses end up with websites that don't fit them: slow templates, a dozen plugins
-                    nobody understands, and a monthly bill for features they never use. I'm a freelancer too, and I know
-                    a website is often the first thing a client sees.
+                    A lot of small businesses run on a patchwork of subscriptions and spreadsheets that almost fit. Each
+                    tool charges per seat, none of them talk to each other, and someone spends hours every week copying
+                    data between them. For a long time, custom software was simply too expensive to be the answer.
                 </p>
                 <p>
-                    So I build custom websites with a simple CMS behind them. You can publish posts, update your menu or
-                    add new work without calling a developer. I write the code by hand, so the site stays fast and does
-                    what you need and nothing extra.
+                    That has changed. With modern frameworks and AI-assisted development, I can build an app around the
+                    way your business works in weeks instead of months. Then I stay on to monitor it, test every change,
+                    keep it patched and add what you need next. The code lives in your repository, so you own it outright.
                 </p>
                 <p>
-                    When I'm not building client sites, I write about code and design on my
+                    When I'm not building for clients, I write about code and design on my
                     <a href="{{ route('blog') }}" class="underline decoration-brand underline-offset-4 hover:text-brand">blog</a>
                     and collect reusable UI pieces in my
                     <a href="{{ route('library') }}" class="underline decoration-brand underline-offset-4 hover:text-brand">component library</a>.

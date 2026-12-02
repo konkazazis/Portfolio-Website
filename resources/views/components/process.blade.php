@@ -1,11 +1,11 @@
 @php
     // [title, text]
     $steps = [
-        ['Discovery', 'A short call or a few emails about your business and what the site needs to do.'],
-        ['Design', 'You approve the layout and look before I write any code.'],
-        ['Build', 'I code your site and CMS by hand. You can follow along on a live preview link.'],
-        ['Launch', 'I set up the domain, hosting, email and SEO, then show you how to use the CMS.'],
-        ['Support', 'Updates, backups and changes after launch, whenever you need them.'],
+        ['Discovery', 'We go through how your business runs today and where the time and money leak out.'],
+        ['Scope', 'You get a written plan and a fixed price before I write any code.'],
+        ['Build', 'You can try a working preview every week and steer while it is still cheap to change course.'],
+        ['Launch', 'I move your existing data over, set up hosting and show your team how to use it.'],
+        ['Maintain', 'Monitoring, updates, backups and new features for as long as the software runs.'],
     ];
 @endphp
 
@@ -13,7 +13,7 @@
     <div class="max-w-6xl mx-auto">
         <div class="max-w-2xl mb-16">
             <span class="section-label text-stone-400">How I work</span>
-            <h2 class="font-serif text-5xl md:text-6xl font-bold text-white leading-tight">From first message to launch day.</h2>
+            <h2 class="font-serif text-5xl md:text-6xl font-bold text-white leading-tight">From the first call to years of reliable use.</h2>
             <p class="mt-5 text-lg text-stone-300 font-light">
                 You always know what happens next and what it costs.
             </p>
