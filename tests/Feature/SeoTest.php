@@ -56,6 +56,21 @@ test('an empty blog still renders', function () {
     $this->get(route('blog'))->assertOk();
 });
 
+test('sitemap uses the original published date for posts, not the modification date', function () {
+    $post = publishedPost();
+    $post->update(['title' => 'A published post (edited)']);
+
+    $publishedAt = $post->published_at->toAtomString();
+    $updatedAt = $post->updated_at->toAtomString();
+
+    expect($updatedAt)->not->toBe($publishedAt);
+
+    $this->get(route('sitemap'))
+        ->assertOk()
+        ->assertSee($publishedAt)
+        ->assertDontSee($updatedAt);
+});
+
 test('old urls redirect permanently', function (string $from, string $to) {
     $this->get($from)->assertMovedPermanently()->assertRedirect($to);
 })->with([
