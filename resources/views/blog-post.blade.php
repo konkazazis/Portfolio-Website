@@ -40,7 +40,6 @@
         'description' => \Illuminate\Support\Str::limit(strip_tags($post->excerpt ?? $post->content), 160),
         'url' => route('posts.show', $post->slug),
         'datePublished' => $post->published_at->toIso8601String(),
-        'dateModified' => $post->updated_at->toIso8601String(),
         'author' => [
             $ldType => 'Person',
             'name' => 'Konstantinos Kazazis',
@@ -113,14 +112,6 @@
                         <dt class="text-xs uppercase tracking-[0.25em] text-stone-500">Reading time</dt>
                         <dd class="mt-2 font-semibold text-stone-900">{{ $readingMinutes }} min</dd>
                     </div>
-                    @if($post->updated_at->gt($post->published_at->copy()->addDay()))
-                        <div>
-                            <dt class="text-xs uppercase tracking-[0.25em] text-stone-500">Updated</dt>
-                            <dd class="mt-2 font-semibold text-stone-900">
-                                <time datetime="{{ $post->updated_at->toIso8601String() }}">{{ $post->updated_at->format('M d, Y') }}</time>
-                            </dd>
-                        </div>
-                    @endif
                 </dl>
             </div>
         </header>
