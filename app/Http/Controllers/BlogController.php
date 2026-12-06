@@ -24,7 +24,7 @@ class BlogController extends Controller
                     ->orWhereRaw('LOWER(content) LIKE ?', [$term])
                 );
             })
-            ->latest('created_at')
+            ->latest('published_at')
             ->paginate(10)
             ->withQueryString();
 
