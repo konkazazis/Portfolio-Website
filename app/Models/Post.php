@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
 class Post extends Model
@@ -16,6 +17,7 @@ class Post extends Model
         'slug',
         'excerpt',
         'content',
+        'cover_image',
         'status',
         'published_at',
     ];
@@ -64,5 +66,10 @@ class Post extends Model
         $count = static::where('slug', 'like', "{$slug}%")->count();
 
         return $count ? "{$slug}-{$count}" : $slug;
+    }
+
+    public function coverUrl(): ?string
+    {
+        return $this->cover_image ? Storage::disk('r2')->url($this->cover_image) : null;
     }
 }

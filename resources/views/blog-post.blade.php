@@ -5,7 +5,7 @@
 @section('og_type', 'article')
 @section('og_title', $post->title)
 @section('canonical', route('posts.show', $post->slug))
-@section('og_image', asset('images/og-default.jpg'))
+@section('og_image', $post->coverUrl() ?? asset('images/og-default.jpg'))
 
 @push('head')
     @vite(['resources/js/highlight.js'])
@@ -51,7 +51,7 @@
         ],
         'articleSection' => $post->category?->name,
         'wordCount' => str_word_count(strip_tags($post->content)),
-        'image' => asset('images/og-default.jpg'),
+        'image' => $post->coverUrl() ?? asset('images/og-default.jpg'),
     ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT) !!}
                 </script>
 @endpush
@@ -116,7 +116,16 @@
             </div>
         </header>
 
-        <div class="pb-24 px-6 sm:px-8">
+        @if($post->coverUrl())
+            <figure class="px-6 sm:px-8">
+                <div class="max-w-6xl mx-auto">
+                    <img src="{{ $post->coverUrl() }}" alt="{{ $post->title }}"
+                         class="w-full rounded-[6px_18px_8px_22px] border-[3px] border-[#1C1B22] object-cover shadow-[6px_6px_0_#1C1B22]">
+                </div>
+            </figure>
+        @endif
+
+        <div class="pt-12 pb-24 px-6 sm:px-8">
             <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-[1fr_3fr] gap-12 lg:gap-20">
                 <div class="lg:sticky lg:top-36 self-start order-last lg:order-first">
                     <div class="rounded-[6px_18px_8px_22px] border-[3px] border-[#1C1B22] bg-[#8EE3C8] p-6 text-[#1C1B22] shadow-[6px_6px_0_#1C1B22]">

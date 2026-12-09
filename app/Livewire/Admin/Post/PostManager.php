@@ -41,6 +41,11 @@ class PostManager extends Component
     /** @var TemporaryUploadedFile|null */
     public $contentImage;
 
+    /** @var TemporaryUploadedFile|null */
+    public $cover;
+
+    public ?string $cover_image = null;
+
     public function updatedContentImage(): void
     {
         if (! $this->contentImage) {
@@ -80,6 +85,7 @@ class PostManager extends Component
             'content' => ['required', 'string'],
             'status' => ['required', 'in:draft,published'],
             'category_id' => ['nullable', 'exists:categories,id'],
+            'cover' => ['nullable', 'image', 'max:5120'],
         ];
     }
 
@@ -90,7 +96,7 @@ class PostManager extends Component
 
     public function openCreate(): void
     {
-        $this->reset(['editingId', 'title', 'excerpt', 'content', 'category_id']);
+        $this->reset(['editingId', 'title', 'excerpt', 'content', 'category_id', 'cover', 'cover_image']);
         $this->status = 'draft';
         $this->mode = 'create';
         $this->dispatch('post-loaded', content: '');
@@ -104,6 +110,7 @@ class PostManager extends Component
         $this->title = $post->title;
         $this->excerpt = $post->excerpt ?? '';
         $this->content = $post->content;
+        $this->cover_image = $post->cover_image;
         $this->status = $post->status;
         $this->category_id = $post->category_id;
         $this->mode = 'edit';
@@ -120,7 +127,7 @@ class PostManager extends Component
 
     public function cancel(): void
     {
-        $this->reset(['editingId', 'title', 'excerpt', 'content', 'category_id']);
+        $this->reset(['editingId', 'title', 'excerpt', 'content', 'category_id', 'cover', 'cover_image']);
         $this->status = 'draft';
         $this->mode = 'list';
     }
@@ -142,13 +149,24 @@ class PostManager extends Component
             'user_id' => auth()->id(),
         ];
 
+        if ($this->cover) {
+            if ($this->editingId) {
+                $old = Post::findOrFail($this->editingId)->cover_image;
+                if ($old) {
+                    Storage::disk('r2')->delete($old);
+                }
+            }
+
+            $data['cover_image'] = $this->cover->store('posts/covers', 'r2');
+        }
+
         if ($this->editingId) {
             Post::findOrFail($this->editingId)->update($data);
         } else {
             Post::create($data);
         }
 
-        $this->reset(['editingId', 'title', 'excerpt', 'content', 'category_id']);
+        $this->reset(['editingId', 'title', 'excerpt', 'content', 'category_id', 'cover', 'cover_image']);
         $this->status = 'draft';
         $this->mode = 'list';
     }
@@ -166,7 +184,13 @@ class PostManager extends Component
     public function delete(): void
     {
         if ($this->deletingId) {
-            Post::findOrFail($this->deletingId)->delete();
+            $post = Post::findOrFail($this->deletingId);
+
+            if ($post->cover_image) {
+                Storage::disk('r2')->delete($post->cover_image);
+            }
+
+            $post->delete();
             $this->deletingId = null;
         }
     }

@@ -321,6 +321,18 @@
                         @endforeach
                     </select>
                 </div>
+                <div>
+                    <label class="admin-label">Cover image</label>
+                    @if($cover_image)
+                        <img src="{{ \Illuminate\Support\Facades\Storage::disk('r2')->url($cover_image) }}" alt="Cover preview"
+                             class="mb-2 w-full rounded-md border border-zinc-200 dark:border-zinc-700 object-cover aspect-[2/1]">
+                    @endif
+                    <input type="file" wire:model="cover" accept="image/*"
+                           class="admin-file">
+                    @error('cover') <p class="mt-1 text-xs text-red-500">{{ $message }}</p> @enderror
+                    <div wire:loading wire:target="cover" class="mt-1 text-xs text-zinc-400">Uploading…</div>
+                    <p class="mt-1 text-[11px] text-zinc-400 dark:text-zinc-500">Shown in link previews and at the top of the post.</p>
+                </div>
             </div>{{-- end meta grid --}}
             </aside>
         </div>

@@ -78,6 +78,28 @@ test('old urls redirect permanently', function (string $from, string $to) {
     ['/posts/how-to-create-any-bootable-usb-ready-for-any-os-installation', '/posts/how-to-create-any-bootable-usb-ready-for-any-os-installation-1'],
 ]);
 
+test('a post with a cover image uses it for the link preview and article header', function () {
+    config(['filesystems.disks.r2.url' => 'https://cdn.example.com']);
+
+    $post = publishedPost();
+    $post->update(['cover_image' => 'posts/covers/my-cover.jpg']);
+
+    $this->get(route('posts.show', $post->slug))
+        ->assertOk()
+        ->assertSee('https://cdn.example.com/posts/covers/my-cover.jpg')
+        ->assertSee('property="og:image"', false)
+        ->assertSee('name="twitter:image"', false);
+});
+
+test('a post without a cover image falls back to the default og image', function () {
+    $post = publishedPost();
+
+    $this->get(route('posts.show', $post->slug))
+        ->assertOk()
+        ->assertSee(asset('images/og-default.jpg'))
+        ->assertDontSee('posts/covers');
+});
+
 test('the homepage targets its search terms', function () {
     $response = $this->get(route('home'))
         ->assertOk()
