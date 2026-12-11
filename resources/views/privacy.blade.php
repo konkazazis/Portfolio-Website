@@ -2,8 +2,10 @@
 
 @php $lang = request('lang') === 'en' ? 'en' : 'de'; @endphp
 
-@section('title', 'Datenschutz')
-@section('meta_description', 'Datenschutzerklärung für kostas.dev gemäß DSGVO.')
+@section('title', $lang === 'en' ? 'Privacy Policy' : 'Datenschutz')
+@section('meta_description', $lang === 'en'
+    ? 'Privacy policy of kazazis.dev — how personal data is handled, in accordance with the GDPR.'
+    : 'Datenschutzerklärung von kazazis.dev gemäß DSGVO.')
 @section('canonical', route('privacy', $lang === 'en' ? ['lang' => 'en'] : []))
 
 @push('head')

@@ -1,6 +1,6 @@
 @extends('master')
 
-@section('title', 'Server error — kostas')
+@section('title', 'Server error — Kazazis')
 @section('meta_description', 'Something went wrong on our end.')
 
 @push('head')

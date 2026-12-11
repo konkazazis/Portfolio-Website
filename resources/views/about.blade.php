@@ -1,6 +1,6 @@
 @extends('master')
 
-@section('title', 'About — kostas')
+@section('title', 'About — Kazazis')
 @section('meta_description', 'Konstantinos Kazazis is a full-stack developer in Düsseldorf who builds and maintains custom software for small businesses.')
 @section('og_title', 'About Kostas Kazazis')
 

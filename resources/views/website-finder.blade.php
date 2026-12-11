@@ -1,8 +1,8 @@
 @extends('master')
 
-@section('title', 'Design your homepage for free — kostas')
+@section('title', 'Design your homepage for free — Kazazis')
 @section('meta_description', 'Design your homepage in two minutes: pick a look and a colour, click any text to make it yours, and save it for free.')
-@section('og_title', 'Design your homepage for free — kostas')
+@section('og_title', 'Design your homepage for free — Kazazis')
 
 @section('content')
     <section class="px-6 sm:px-8 pt-16 pb-24 bg-white">

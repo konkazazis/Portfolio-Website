@@ -1,8 +1,8 @@
 @extends('master')
 
-@section('title', 'Contact — kostas')
+@section('title', 'Contact — Kazazis')
 @section('meta_description', 'Start a project with Konstantinos Kazazis. Tell me what you need and get a reply within a day.')
-@section('og_title', 'Start a project — kostas')
+@section('og_title', 'Start a project — Kazazis')
 
 @php
     $steps = [

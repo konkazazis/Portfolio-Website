@@ -100,6 +100,71 @@ test('a post without a cover image falls back to the default og image', function
         ->assertDontSee('posts/covers');
 });
 
+test('the rss feed lists published posts and skips drafts', function () {
+    $post = publishedPost();
+    $draft = Post::create([
+        'user_id' => User::factory()->create()->id,
+        'title' => 'A secret draft',
+        'content' => 'Body',
+        'status' => 'draft',
+        'published_at' => now()->subDay(),
+    ]);
+
+    $response = $this->get(route('feed'))->assertOk();
+
+    expect($response->headers->get('content-type'))->toContain('application/rss+xml');
+    $response->assertSee(route('posts.show', $post->slug), false)
+        ->assertSee('A published post')
+        ->assertDontSee($draft->title);
+});
+
+test('every page advertises the rss feed', function () {
+    $this->get(route('home'))
+        ->assertOk()
+        ->assertSee('type="application/rss+xml"', false)
+        ->assertSee(route('feed'), false);
+});
+
+test('the homepage links to the latest published posts', function () {
+    $post = publishedPost();
+    Post::create([
+        'user_id' => User::factory()->create()->id,
+        'title' => 'A secret draft',
+        'content' => 'Body',
+        'status' => 'draft',
+        'published_at' => now()->subDay(),
+    ]);
+
+    $this->get(route('home'))
+        ->assertOk()
+        ->assertSee(route('posts.show', $post->slug), false)
+        ->assertDontSee('A secret draft');
+});
+
+test('a post page links to related articles', function () {
+    $category = Category::create(['name' => 'Laravel', 'slug' => 'laravel']);
+    $post = publishedPost($category);
+    $related = Post::create([
+        'user_id' => User::factory()->create()->id,
+        'category_id' => $category->id,
+        'title' => 'A related post',
+        'content' => 'Body',
+        'status' => 'published',
+        'published_at' => now()->subDays(2),
+    ]);
+
+    $this->get(route('posts.show', $post->slug))
+        ->assertOk()
+        ->assertSee('Related articles', false)
+        ->assertSee(route('posts.show', $related->slug), false);
+});
+
+test('the sitemap carries no placeholder lastmod dates', function () {
+    $this->get(route('sitemap'))
+        ->assertOk()
+        ->assertDontSee('1980-01-01');
+});
+
 test('the homepage targets its search terms', function () {
     $response = $this->get(route('home'))
         ->assertOk()

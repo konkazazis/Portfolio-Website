@@ -1,6 +1,6 @@
 @extends('master')
 
-@section('title', $component['seo_title'] . ' — kostas')
+@section('title', $component['seo_title'] . ' — Kazazis')
 @section('meta_description', $component['description'])
 @section('og_type', 'article')
 @section('og_title', $component['seo_title'])

@@ -147,6 +147,27 @@
             </div>
         </div>
 
+        @if($related->isNotEmpty())
+            <section class="border-t border-stone-200 px-6 sm:px-8" aria-label="Related articles">
+                <div class="max-w-6xl mx-auto py-16">
+                    <h2 class="text-xs uppercase tracking-[0.25em] text-stone-500">Related articles</h2>
+                    <div class="mt-6 grid gap-6 md:grid-cols-3">
+                        @foreach($related as $relatedPost)
+                            <a href="{{ route('posts.show', $relatedPost->slug) }}"
+                               class="group rounded-[6px_18px_8px_22px] border-[3px] border-[#1C1B22] bg-white p-5 shadow-[6px_6px_0_#1C1B22] transition-transform duration-300 hover:-translate-y-1">
+                                <time datetime="{{ $relatedPost->published_at->toDateString() }}" class="text-xs uppercase tracking-[0.25em] text-stone-500">
+                                    {{ $relatedPost->published_at->format('M d, Y') }}
+                                </time>
+                                <span class="mt-2 block font-serif text-xl font-bold text-stone-900 leading-snug break-words underline decoration-transparent decoration-4 underline-offset-4 transition-colors group-hover:decoration-[#FFE45C]">
+                                    {{ $relatedPost->title }}
+                                </span>
+                            </a>
+                        @endforeach
+                    </div>
+                </div>
+            </section>
+        @endif
+
         @if($next)
             <nav class="border-t border-stone-200 px-6 sm:px-8" aria-label="Next article">
                 <a href="{{ route('posts.show', $next->slug) }}" class="group block max-w-6xl mx-auto py-16">

@@ -1,6 +1,6 @@
 @extends('master')
 
-@section('title', 'Maintenance — kostas')
+@section('title', 'Maintenance — Kazazis')
 @section('meta_description', 'The site is temporarily unavailable for maintenance.')
 
 @push('head')

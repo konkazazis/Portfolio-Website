@@ -1,6 +1,6 @@
 @extends('master')
 
-@section('title', 'Tailwind CSS Component Library — kostas')
+@section('title', 'Tailwind CSS Component Library — Kazazis')
 @section('meta_description', 'Free, copy-and-paste Tailwind CSS components: buttons, badges, alerts, accordion, toggle switch, tooltip and navbar. Accessible and mostly JavaScript-free.')
 @section('og_title', 'Tailwind CSS Component Library')
 @section('canonical', route('library'))

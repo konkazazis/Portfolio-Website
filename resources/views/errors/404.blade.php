@@ -1,6 +1,6 @@
 @extends('master')
 
-@section('title', 'Page not found — kostas')
+@section('title', 'Page not found — Kazazis')
 @section('meta_description', 'This page could not be found.')
 
 @push('head')

@@ -24,6 +24,9 @@ class StarterHomepageController extends Controller
 
         $filename = (Str::slug(StarterHomepage::copy($lead->answers)['name']) ?: 'my').'-homepage.html';
 
-        return response()->streamDownload(fn () => print ($html), $filename, ['Content-Type' => 'text/html; charset=UTF-8']);
+        return response()->streamDownload(fn () => print ($html), $filename, [
+            'Content-Type' => 'text/html; charset=UTF-8',
+            'X-Robots-Tag' => 'noindex',
+        ]);
     }
 }

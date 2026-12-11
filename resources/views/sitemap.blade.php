@@ -56,7 +56,6 @@
     @foreach(array_keys(config('library')) as $slug)
     <url>
         <loc>{{ route('library.show', $slug) }}</loc>
-        <lastmod>{{ \App\Http\Controllers\LibraryController::updatedAt($slug)->toAtomString() }}</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.6</priority>
     </url>

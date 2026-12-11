@@ -1,8 +1,8 @@
 @extends('master')
 
-@section('title', 'Work — kostas')
+@section('title', 'Work — Kazazis')
 @section('meta_description', 'Selected websites and web applications built by Konstantinos Kazazis, full-stack web developer in Düsseldorf.')
-@section('og_title', 'Work — kostas')
+@section('og_title', 'Work — Kazazis')
 
 @push('schema')
     <script type="application/ld+json">

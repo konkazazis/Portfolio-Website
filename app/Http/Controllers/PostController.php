@@ -23,6 +23,13 @@ class PostController extends Controller
                 ->latest('published_at')
                 ->first(['id', 'title', 'slug', 'published_at']);
 
-        return view('blog-post', compact('post', 'next'));
+        $related = Post::published()
+            ->whereKeyNot($post->id)
+            ->orderByRaw('case when category_id = ? then 0 else 1 end', [$post->category_id ?? 0])
+            ->latest('published_at')
+            ->take(3)
+            ->get(['id', 'category_id', 'title', 'slug', 'published_at']);
+
+        return view('blog-post', compact('post', 'next', 'related'));
     }
 }

@@ -14,12 +14,13 @@
         <meta charset="utf-8" />
         <meta name="csrf-token" content="{{ csrf_token() }}" />
         <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1" />
-        <title>@yield("title", "kostas")</title>
+        <title>@yield("title", "Kazazis — Custom Software Developer in Düsseldorf")</title>
         <meta
             name="description"
             content="@yield("meta_description", "A developer who loves building things for the web. Thoughts on code, design, and everything in between.")"
         />
         <link rel="canonical" href="@yield("canonical", url()->current())" />
+        <link rel="alternate" type="application/rss+xml" title="Kazazis — Blog" href="{{ route('feed') }}" />
 
         {{-- Open Graph --}}
         <meta property="og:type" content="@yield("og_type", "website")" />
@@ -27,7 +28,7 @@
             property="og:url"
             content="@yield("canonical", url()->current())"
         />
-        <meta property="og:title" content="@yield("og_title", "kostas")" />
+        <meta property="og:title" content="@yield("og_title", "Kazazis — Custom Software Developer in Düsseldorf")" />
         <meta
             property="og:description"
             content="@yield("meta_description", "A developer who loves building things for the web. Thoughts on code, design, and everything in between.")"
@@ -43,7 +44,7 @@
         {{-- Twitter Card --}}
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:creator" content="@konkazazis" />
-        <meta name="twitter:title" content="@yield("og_title", "kostas")" />
+        <meta name="twitter:title" content="@yield("og_title", "Kazazis — Custom Software Developer in Düsseldorf")" />
         <meta
             name="twitter:description"
             content="@yield("meta_description", "A developer who loves building things for the web. Thoughts on code, design, and everything in between.")"

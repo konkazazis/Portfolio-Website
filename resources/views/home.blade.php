@@ -71,6 +71,8 @@
 
     <x-testimonials />
 
+    <x-latest-posts :posts="$latestPosts" />
+
     <x-cta />
 
 @endsection

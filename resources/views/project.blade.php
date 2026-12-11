@@ -12,7 +12,7 @@
     ]);
 @endphp
 
-@section('title', $project->title . ' — kostas')
+@section('title', $project->title . ' — Kazazis')
 @section('meta_description', $metaDescription)
 @section('og_title', $project->title)
 @section('canonical', route('work.show', $project->slug))

@@ -2,7 +2,7 @@
 
 @section('title', 'Blog')
 @section('meta_description', 'Notes on code, design and the web from Kostas Kazazis, a web developer in Düsseldorf.')
-@section('og_title', 'Blog · kostas')
+@section('og_title', 'Blog · Kazazis')
 @section('canonical', route('blog', array_filter([
     'category' => $activeCategory?->slug,
     'page' => $posts->currentPage() > 1 ? $posts->currentPage() : null,
@@ -29,7 +29,7 @@
             {!! json_encode([
         $ldContext => 'https://schema.org',
         $ldType => 'Blog',
-        'name' => 'Blog · kostas',
+        'name' => 'Blog · Kazazis',
         'description' => 'Notes on code, design and the web from Kostas Kazazis, a web developer in Düsseldorf.',
         'url' => route('blog'),
         'author' => [
