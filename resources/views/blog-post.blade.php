@@ -113,6 +113,25 @@
                         <dt class="text-xs uppercase tracking-[0.25em] text-stone-500">Reading time</dt>
                         <dd class="mt-2 font-semibold text-stone-900">{{ $readingMinutes }} min</dd>
                     </div>
+                    <div>
+                        <dt class="text-xs uppercase tracking-[0.25em] text-stone-500">Share</dt>
+                        <dd class="mt-2 flex items-center gap-1.5">
+                            <a href="https://twitter.com/intent/tweet?url={{ rawurlencode(route('posts.show', $post->slug)) }}&text={{ rawurlencode($post->title) }}"
+                               target="_blank" rel="noopener noreferrer" aria-label="Share on X"
+                               class="w-7 h-7 grid place-items-center rounded-full border-2 border-[#1C1B22] bg-white text-[#1C1B22] shadow-[2px_2px_0_#1C1B22] transition-transform hover:-translate-y-0.5">
+                                <i class="fa-brands fa-x-twitter text-xs"></i>
+                            </a>
+                            <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ rawurlencode(route('posts.show', $post->slug)) }}"
+                               target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn"
+                               class="w-7 h-7 grid place-items-center rounded-full border-2 border-[#1C1B22] bg-white text-[#1C1B22] shadow-[2px_2px_0_#1C1B22] transition-transform hover:-translate-y-0.5">
+                                <i class="fa-brands fa-linkedin-in text-xs"></i>
+                            </a>
+                            <button type="button" id="copy-post-link" aria-label="Copy link"
+                                    class="w-7 h-7 grid place-items-center rounded-full border-2 border-[#1C1B22] bg-white text-[#1C1B22] shadow-[2px_2px_0_#1C1B22] transition-transform hover:-translate-y-0.5 cursor-pointer">
+                                <i class="fa-solid fa-link text-xs"></i>
+                            </button>
+                        </dd>
+                    </div>
                 </dl>
             </div>
         </header>
@@ -184,3 +203,18 @@
 
     <x-cta />
 @endsection
+
+@push('scripts')
+    <script>
+        document.getElementById('copy-post-link')?.addEventListener('click', async (event) => {
+            const button = event.currentTarget;
+            try {
+                await navigator.clipboard.writeText(window.location.href);
+                button.innerHTML = '<i class="fa-solid fa-check text-xs"></i>';
+                setTimeout(() => { button.innerHTML = '<i class="fa-solid fa-link text-xs"></i>'; }, 2000);
+            } catch {
+                window.prompt('Copy the link:', window.location.href);
+            }
+        });
+    </script>
+@endpush

@@ -124,6 +124,26 @@ test('the form keeps the links in the fields after submission and reload', funct
         ->assertSet('links.instagram', '');
 });
 
+test('blog posts show share buttons pointing at the post', function () {
+    $post = Post::create([
+        'user_id' => socialAdmin()->id,
+        'title' => 'A published post',
+        'content' => 'Body',
+        'status' => 'published',
+        'published_at' => now()->subDay(),
+    ]);
+
+    $url = rawurlencode(route('posts.show', $post->slug));
+
+    $this->get(route('posts.show', $post->slug))
+        ->assertOk()
+        ->assertSee('aria-label="Share on X"', false)
+        ->assertSee('aria-label="Share on LinkedIn"', false)
+        ->assertSee('aria-label="Copy link"', false)
+        ->assertSee('https://twitter.com/intent/tweet?url='.$url, false)
+        ->assertSee('https://www.linkedin.com/sharing/share-offsite/?url='.$url, false);
+});
+
 test('the CMS page requires an admin', function () {
     $this->get(route('admin.settings.social'))->assertRedirect();
 
