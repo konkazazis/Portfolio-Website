@@ -67,16 +67,7 @@
                 Based in Düsseldorf
             </span>
 
-            <div class="absolute -top-4 -right-4 flex gap-2">
-                <a href="https://github.com/konkazazis" target="_blank" rel="noopener noreferrer" aria-label="GitHub"
-                   class="w-11 h-11 grid place-items-center rounded-full border-[2.5px] border-[#1C1B22] bg-white text-[#1C1B22] shadow-[3px_3px_0_#1C1B22] transition-transform hover:-translate-y-0.5">
-                    <i class="fa-brands fa-github"></i>
-                </a>
-                <a href="https://www.linkedin.com/in/konstantinos-kazazis-32a470228/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"
-                   class="w-11 h-11 grid place-items-center rounded-full border-[2.5px] border-[#1C1B22] bg-white text-[#1C1B22] shadow-[3px_3px_0_#1C1B22] transition-transform hover:-translate-y-0.5">
-                    <i class="fa-brands fa-linkedin"></i>
-                </a>
-            </div>
+            <x-social-links variant="hero" class="absolute -top-4 -right-4" />
         </div>
     </div>
 </section>

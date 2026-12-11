@@ -23,6 +23,7 @@ use App\Livewire\Admin\Project\ProjectManager;
 use App\Livewire\Admin\Settings\Appearance as SettingsAppearance;
 use App\Livewire\Admin\Settings\Profile as SettingsProfile;
 use App\Livewire\Admin\Settings\Security as SettingsSecurity;
+use App\Livewire\Admin\Settings\Social as SettingsSocial;
 use Illuminate\Support\Facades\Route;
 
 // ─── SEO ──────────────────────────────────────────────────────────────────────
@@ -73,4 +74,5 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::get('/settings/profile', SettingsProfile::class)->name('settings.profile');
     Route::get('/settings/security', SettingsSecurity::class)->name('settings.security');
     Route::get('/settings/appearance', SettingsAppearance::class)->name('settings.appearance');
+    Route::get('/settings/social', SettingsSocial::class)->name('settings.social');
 });

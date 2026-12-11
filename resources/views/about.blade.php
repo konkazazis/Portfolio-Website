@@ -37,10 +37,7 @@
             'jobTitle' => 'Full-Stack Software Developer',
             'image' => 'https://images.kazazis.dev/profile-pic.png',
             'address' => [$ldType => 'PostalAddress', 'addressLocality' => 'Düsseldorf', 'addressCountry' => 'DE'],
-            'sameAs' => [
-                'https://github.com/konkazazis',
-                'https://www.linkedin.com/in/konstantinos-kazazis-32a470228/',
-            ],
+            'sameAs' => array_column(\App\Support\SocialLinks::all(), 'url'),
         ],
     ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT) !!}
     </script>

@@ -9,6 +9,7 @@
             <flux:navbar.item :href="route('admin.settings.profile')" wire:navigate>{{ __('Profile') }}</flux:navlist.item>
             <flux:navbar.item :href="route('admin.settings.security')" wire:navigate>{{ __('Security') }}</flux:navlist.item>
             <flux:navbar.item :href="route('admin.settings.appearance')" wire:navigate>{{ __('Appearance') }}</flux:navlist.item>
+            <flux:navbar.item :href="route('admin.settings.social')" wire:navigate>{{ __('Social links') }}</flux:navlist.item>
         </flux:navbar>
     </div>
 

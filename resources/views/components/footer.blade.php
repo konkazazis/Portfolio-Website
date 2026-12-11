@@ -49,16 +49,7 @@
 
         <div class="mt-14 pt-8 border-t border-stone-800 flex flex-col-reverse sm:flex-row sm:items-center sm:justify-between gap-6">
             <p>&copy; {{ date('Y') }} Konstantinos Kazazis</p>
-            <div class="flex gap-3">
-                <a href="https://github.com/konkazazis" target="_blank" rel="noopener noreferrer" aria-label="GitHub"
-                   class="w-10 h-10 rounded-[10px] border border-stone-800 grid place-items-center text-stone-400 hover:text-white hover:border-stone-500 hover:-translate-y-[3px] transition">
-                    <i class="fa-brands fa-github text-lg"></i>
-                </a>
-                <a href="https://www.linkedin.com/in/konstantinos-kazazis-32a470228/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"
-                   class="w-10 h-10 rounded-[10px] border border-stone-800 grid place-items-center text-stone-400 hover:text-white hover:border-stone-500 hover:-translate-y-[3px] transition">
-                    <i class="fa-brands fa-linkedin text-lg"></i>
-                </a>
-            </div>
+            <x-social-links variant="footer" />
         </div>
     </div>
 </footer>

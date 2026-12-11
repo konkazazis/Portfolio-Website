@@ -35,10 +35,7 @@
                 'jobTitle' => 'Full-Stack Software Developer',
                 'email' => 'kostas@kazazis.dev',
                 'address' => $ldAddress,
-                'sameAs' => [
-                    'https://github.com/konkazazis',
-                    'https://www.linkedin.com/in/konstantinos-kazazis-32a470228/',
-                ],
+                'sameAs' => array_column(\App\Support\SocialLinks::all(), 'url'),
             ],
             [
                 $ldType => 'ProfessionalService',

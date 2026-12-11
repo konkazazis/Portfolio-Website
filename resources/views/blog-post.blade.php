@@ -98,6 +98,7 @@
                                     <span class="block font-semibold text-stone-900 leading-tight">Konstantinos Kazazis</span>
                                     <a href="{{ route('about') }}" rel="author"
                                        class="text-xs text-stone-500 hover:text-stone-900 transition-colors">Software Developer</a>
+                                    <x-social-links variant="byline" class="mt-2" />
                                 </span>
                             </dd>
                         </div>
