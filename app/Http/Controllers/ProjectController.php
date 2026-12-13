@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Post;
 use App\Models\Project;
 use Illuminate\Contracts\View\View;
 
@@ -13,7 +14,13 @@ class ProjectController extends Controller
             ->orderBy('order')
             ->get();
 
-        return view('work', compact('projects'));
+        $latestPosts = Post::published()
+            ->with('category')
+            ->latest('published_at')
+            ->take(3)
+            ->get(['id', 'category_id', 'title', 'slug', 'published_at']);
+
+        return view('work', compact('projects', 'latestPosts'));
     }
 
     public function show(string $slug): View
@@ -26,6 +33,12 @@ class ProjectController extends Controller
         $index = $siblings->search(fn ($p) => $p->id === $project->id);
         $next = $siblings->count() > 1 ? $siblings[($index + 1) % $siblings->count()] : null;
 
-        return view('project', compact('project', 'next'));
+        $latestPosts = Post::published()
+            ->with('category')
+            ->latest('published_at')
+            ->take(3)
+            ->get(['id', 'category_id', 'title', 'slug', 'published_at']);
+
+        return view('project', compact('project', 'next', 'latestPosts'));
     }
 }

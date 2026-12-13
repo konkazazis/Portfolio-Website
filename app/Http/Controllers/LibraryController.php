@@ -2,8 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Post;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\File;
 
 class LibraryController extends Controller
@@ -11,8 +13,9 @@ class LibraryController extends Controller
     public function index(): View
     {
         $components = collect(config()->array('library'));
+        $latestPosts = $this->latestPosts();
 
-        return view('library', compact('components'));
+        return view('library', compact('components', 'latestPosts'));
     }
 
     public function show(string $slug): View
@@ -27,8 +30,18 @@ class LibraryController extends Controller
         $index = array_search($slug, $slugs, true);
         $nextSlug = $slugs[($index + 1) % count($slugs)];
         $next = [...config("library.{$nextSlug}"), 'slug' => $nextSlug];
+        $latestPosts = $this->latestPosts();
 
-        return view('library-component', compact('slug', 'component', 'code', 'updatedAt', 'next'));
+        return view('library-component', compact('slug', 'component', 'code', 'updatedAt', 'next', 'latestPosts'));
+    }
+
+    private function latestPosts(): Collection
+    {
+        return Post::published()
+            ->with('category')
+            ->latest('published_at')
+            ->take(3)
+            ->get(['id', 'category_id', 'title', 'slug', 'published_at']);
     }
 
     public static function componentPath(string $slug): string

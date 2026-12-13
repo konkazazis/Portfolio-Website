@@ -126,6 +126,8 @@
         </div>
     </article>
 
+    <x-blog-teaser :posts="$latestPosts" />
+
     <x-cta />
 @endsection
 

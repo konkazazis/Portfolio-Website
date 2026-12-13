@@ -38,5 +38,10 @@
             <a href="{{ route('website-finder') }}" x-data x-on:click.prevent="$dispatch('open-website-finder')"
                class="text-white underline decoration-[#FFE45C] decoration-2 underline-offset-4 hover:decoration-4">Design your homepage for free</a>
         </p>
+        <p class="mt-3 text-sm text-stone-400">
+            Or read how I build:
+            <a href="{{ route('blog') }}"
+               class="text-white underline decoration-[#FFE45C] decoration-2 underline-offset-4 hover:decoration-4">articles on the blog</a>
+        </p>
     </div>
 </section>

@@ -51,5 +51,7 @@
         </div>
     </section>
 
+    <x-blog-teaser :posts="$latestPosts" />
+
     <x-cta />
 @endsection
