@@ -6,8 +6,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{{ $title ?? 'Admin' }} · {{ auth()->user()->brand_name ?? config('app.brand_name') ?? 'Admin' }}</title>
     @vite(['resources/css/admin.css', 'resources/js/app.js'])
-    <link href="https://cdn.quilljs.com/1.3.7/quill.snow.css" rel="stylesheet">
-    <script src="https://cdn.quilljs.com/1.3.7/quill.min.js"></script>
+    <link href="https://cdn.quilljs.com/2.0.3/quill.snow.css" rel="stylesheet">
+    <script src="https://cdn.quilljs.com/2.0.3/quill.min.js"></script>
     <style>
         .ql-toolbar.ql-snow {
             border-left: none;
