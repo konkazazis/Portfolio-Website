@@ -145,7 +145,6 @@ class PostManager extends Component
             'content' => $this->content,
             'status' => $this->status,
             'category_id' => $this->category_id ?: null,
-            'published_at' => $this->status === 'published' ? now() : null,
             'user_id' => auth()->id(),
         ];
 
@@ -161,8 +160,16 @@ class PostManager extends Component
         }
 
         if ($this->editingId) {
-            Post::findOrFail($this->editingId)->update($data);
+            $post = Post::findOrFail($this->editingId);
+
+            // Keep the original publish date; only stamp it on first publish.
+            if ($this->status === 'published' && $post->published_at === null) {
+                $data['published_at'] = now();
+            }
+
+            $post->update($data);
         } else {
+            $data['published_at'] = $this->status === 'published' ? now() : null;
             Post::create($data);
         }
 
