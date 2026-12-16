@@ -94,7 +94,8 @@
         font-family: var(--font-sans);
     }
 
-    .prose pre.ql-syntax {
+    .prose pre.ql-syntax,
+    .prose .ql-code-block-container {
         overflow-x: auto;
         background: #282c34;
         color: #abb2bf;
@@ -104,6 +105,16 @@
         font-size: 0.875rem;
         line-height: 1.7;
         white-space: pre;
+    }
+
+    /* Quill 2 renders code blocks as divs with an editor-only language picker. */
+    .prose .ql-code-block-container .ql-ui {
+        display: none;
+    }
+
+    .prose .ql-code-block-container .ql-code-block.hljs {
+        padding: 0;
+        background: transparent;
     }
 
     .prose {
