@@ -10,6 +10,7 @@ export default defineConfig({
                 'resources/css/admin.css',
                 'resources/js/app.js',
                 'resources/js/highlight.js',
+                'resources/js/mermaid.js',
             ],
             refresh: true,
         }),

@@ -8,7 +8,7 @@
 @section('og_image', $post->coverUrl() ?? asset('images/og-default.jpg'))
 
 @push('head')
-    @vite(['resources/js/highlight.js'])
+    @vite(['resources/js/highlight.js', 'resources/js/mermaid.js'])
 @endpush
 
 @push('schema')
